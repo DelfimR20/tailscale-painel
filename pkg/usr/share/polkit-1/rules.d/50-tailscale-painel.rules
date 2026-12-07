@@ -1,0 +1,7 @@
+// Tailscale Painel: administradores locais usam o helper sem senha
+polkit.addRule(function (action, subject) {
+    if (action.id == "br.com.cronisa.tailscale-painel.helper" && subject.local &&
+        (subject.isInGroup("sudo") || subject.isInGroup("admin") || subject.isInGroup("wheel"))) {
+        return polkit.Result.YES;
+    }
+});

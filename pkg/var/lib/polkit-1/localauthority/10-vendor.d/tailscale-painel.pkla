@@ -1,0 +1,6 @@
+[Tailscale Painel: administradores locais sem senha]
+Identity=unix-group:sudo;unix-group:admin;unix-group:wheel
+Action=br.com.cronisa.tailscale-painel.helper
+ResultAny=auth_admin_keep
+ResultInactive=yes
+ResultActive=yes

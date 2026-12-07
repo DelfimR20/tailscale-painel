@@ -1,10 +1,17 @@
 #!/bin/sh
 set -e
 if [ "$1" = "configure" ]; then
-  echo "Instalando/atualizando o Tailscale para a versao mais recente apos o dpkg terminar..."
-  # o apt fica travado durante o postinst; roda depois que liberar
+  # usuario que rodou o "sudo apt install" vira operator do Tailscale (painel sem senha)
+  OPERADOR="${SUDO_USER:-$(logname 2>/dev/null || true)}"
+  [ "$OPERADOR" = "root" ] && OPERADOR=""
+  # se o Tailscale ja estiver rodando, libera o usuario imediatamente
+  if [ -n "$OPERADOR" ] && [ -x /usr/bin/tailscale ]; then
+    /usr/bin/tailscale set --operator="$OPERADOR" >/dev/null 2>&1 && echo "Operator: $OPERADOR" || true
+  fi
+  echo "Instalando/atualizando o Tailscale apos o dpkg terminar..."
   ( while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep 2; done
-    /usr/share/tailscale-painel/instalar-tailscale.sh > /var/log/tailscale-painel-install.log 2>&1 ) &
+    TS_OPERATOR="$OPERADOR" /usr/share/tailscale-painel/instalar-tailscale.sh > /var/log/tailscale-painel-install.log 2>&1 ) &
+  [ -n "$OPERADOR" ] && echo "Usuario '$OPERADOR' sera liberado para controlar o Tailscale sem senha."
   echo "Log: /var/log/tailscale-painel-install.log"
 fi
 command -v update-desktop-database >/dev/null && update-desktop-database -q || true

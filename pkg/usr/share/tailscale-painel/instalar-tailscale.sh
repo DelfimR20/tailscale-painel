@@ -59,5 +59,13 @@ fi
 systemctl enable tailscaled 2>/dev/null
 systemctl restart tailscaled 2>/dev/null
 sleep 3
+# libera o usuario para controlar o Tailscale sem senha
+OP="${TS_OPERATOR:-$SUDO_USER}"
+if [ -n "$OP" ] && [ "$OP" != "root" ]; then
+  for i in 1 2 3 4 5; do
+    /usr/bin/tailscale set --operator="$OP" 2>/dev/null && { echo "Operator definido: $OP"; break; }
+    sleep 2
+  done
+fi
 echo "Versao atual: $(/usr/bin/tailscale version 2>/dev/null | head -1)"
 /usr/bin/tailscale status 2>/dev/null | head -5

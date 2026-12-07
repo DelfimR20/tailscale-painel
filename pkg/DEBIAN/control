@@ -1,5 +1,5 @@
 Package: tailscale-painel
-Version: 2.5.1
+Version: 3.1.2
 Section: net
 Priority: optional
 Architecture: all

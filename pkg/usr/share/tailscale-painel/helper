@@ -1,0 +1,40 @@
+#!/bin/bash
+# Auxiliar privilegiado do Tailscale Painel (executado via pkexec, sem senha
+# para administradores locais). Aceita apenas comandos fixos.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+TS=$(command -v tailscale || echo /usr/bin/tailscale)
+USUARIO=$(id -nu "${PKEXEC_UID:-$(id -u)}" 2>/dev/null)
+[ -z "$USUARIO" ] || [ "$USUARIO" = "root" ] && { echo "usuario invalido"; exit 2; }
+
+case "$1" in
+  set-operator)
+    systemctl start tailscaled 2>/dev/null
+    "$TS" set --operator="$USUARIO" && echo "operator=$USUARIO"
+    ;;
+  install)
+    TS_OPERATOR="$USUARIO" /usr/share/tailscale-painel/instalar-tailscale.sh
+    ;;
+  login)
+    # roda como root e repassa a saida (o painel le a URL e gera o QR)
+    "$TS" set --operator="$USUARIO" 2>/dev/null
+    exec "$TS" login --operator="$USUARIO" --timeout=600s 2>&1
+    ;;
+  cancel-login)
+    pkill -f "tailscale login" ; true
+    ;;
+  logout)
+    "$TS" logout
+    ;;
+  down)
+    "$TS" down
+    ;;
+  up)
+    "$TS" up --operator="$USUARIO" 2>&1 || "$TS" up
+    ;;
+  start)
+    systemctl enable --now tailscaled
+    ;;
+  *)
+    echo "uso: helper set-operator|install|start|login|cancel-login|logout|up|down"; exit 2
+    ;;
+esac

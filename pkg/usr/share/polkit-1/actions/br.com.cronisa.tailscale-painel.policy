@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Tailscale Painel</vendor>
+  <action id="br.com.cronisa.tailscale-painel.helper">
+    <description>Configurar o Tailscale pelo Tailscale Painel</description>
+    <message>O Tailscale Painel precisa de permissão para configurar o Tailscale</message>
+    <icon_name>network-vpn</icon_name>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/share/tailscale-painel/helper</annotate>
+  </action>
+</policyconfig>
