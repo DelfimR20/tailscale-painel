@@ -20,7 +20,7 @@ try:
 except ImportError:
     TEM_QR = False
 
-VERSAO_PAINEL = "3.1.2"
+VERSAO_PAINEL = "3.1.3"
 import getpass
 USUARIO = os.environ.get("USER") or getpass.getuser()
 URL_RE = re.compile(r"https://login\.tailscale\.com/\S+")
@@ -715,7 +715,7 @@ class Painel(tk.Tk):
         self.app_host.bind("<<ComboboxSelected>>", self._apps_host_escolhido)
         rotulo(lin, ":", 12, SUB).pack(side="left")
         self.app_porta = self.entrada(lin, 6)
-        self.app_porta.entry.insert(0, "8097")
+        self.app_porta.entry.insert(0, "8080")
         self.app_porta.pack(side="left", padx=6)
         Botao(lin, "Adicionar", self._apps_add, "primario", bg=CARD, icone="+").pack(side="left", padx=(6, 0))
 
@@ -1145,7 +1145,7 @@ class Painel(tk.Tk):
         host.set(p["_ip"])
         host.pack(side="left", padx=6)
         porta = self.entrada(lin, 6)
-        porta.entry.insert(0, "8097")
+        porta.entry.insert(0, "8080")
         porta.pack(side="left")
 
         def ok():
@@ -1437,21 +1437,21 @@ class Painel(tk.Tk):
 def demo_status():
     return {
         "BackendState": "Running",
-        "CurrentTailnet": {"Name": "infodelfis2@gmail.com"},
-        "Self": {"HostName": "ryzen-7", "DNSName": "ryzen-7.taildd496b.ts.net.", "OS": "linux",
-                 "TailscaleIPs": ["100.102.182.82", "fd7a:115c:a1e0::1"], "UserID": 1, "Online": True},
-        "User": {"1": {"LoginName": "infodelfis2@gmail.com"}},
+        "CurrentTailnet": {"Name": "usuario@exemplo.com"},
+        "Self": {"HostName": "desktop", "DNSName": "desktop.tail1a2b3c.ts.net.", "OS": "linux",
+                 "TailscaleIPs": ["100.64.0.1", "fd7a:115c:a1e0::1"], "UserID": 1, "Online": True},
+        "User": {"1": {"LoginName": "usuario@exemplo.com"}},
         "Peer": {
-            "a": {"HostName": "servrod", "DNSName": "servrod.taildd496b.ts.net.", "OS": "linux",
-                  "TailscaleIPs": ["100.113.168.31", "fd7a:115c:a1e0::2"], "Online": True, "UserID": 1,
+            "a": {"HostName": "servidor", "DNSName": "servidor.tail1a2b3c.ts.net.", "OS": "linux",
+                  "TailscaleIPs": ["100.64.0.2", "fd7a:115c:a1e0::2"], "Online": True, "UserID": 1,
                   "ExitNodeOption": True},
-            "b": {"HostName": "poco-f8-ultra", "DNSName": "poco-f8-ultra.taildd496b.ts.net.", "OS": "android",
-                  "TailscaleIPs": ["100.122.56.49"], "Online": False, "UserID": 1,
+            "b": {"HostName": "celular", "DNSName": "celular.tail1a2b3c.ts.net.", "OS": "android",
+                  "TailscaleIPs": ["100.64.0.3"], "Online": False, "UserID": 1,
                   "LastSeen": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 7300))},
-            "c": {"HostName": "raspberry-pi", "DNSName": "raspberry-pi.taildd496b.ts.net.", "OS": "linux",
-                  "TailscaleIPs": ["100.88.12.7"], "Online": True, "UserID": 1},
-            "d": {"HostName": "notebook-loja", "DNSName": "notebook-loja.taildd496b.ts.net.", "OS": "windows",
-                  "TailscaleIPs": ["100.95.40.18"], "Online": False, "UserID": 1,
+            "c": {"HostName": "raspberry-pi", "DNSName": "raspberry-pi.tail1a2b3c.ts.net.", "OS": "linux",
+                  "TailscaleIPs": ["100.64.0.4"], "Online": True, "UserID": 1},
+            "d": {"HostName": "notebook", "DNSName": "notebook.tail1a2b3c.ts.net.", "OS": "windows",
+                  "TailscaleIPs": ["100.64.0.5"], "Online": False, "UserID": 1,
                   "LastSeen": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 260000))},
         },
     }
@@ -1461,7 +1461,7 @@ def demo_rodar(args):
     if args[:1] == ["version"]:
         return 0, "1.106.4\n  upstream: 1.106.4\n", ""
     if args[:1] == ["ping"]:
-        return 0, "pong from servrod (100.113.168.31) via 192.168.0.10:41641 in 12ms\n", ""
+        return 0, "pong from servidor (100.64.0.2) via 192.168.1.20:41641 in 12ms\n", ""
     return 0, "", ""
 
 
@@ -1481,7 +1481,7 @@ if __name__ == "__main__":
                 app.update(); time.sleep(0.3); app.update()
             shot("maquinas", "maquinas", sel)
             def apps():
-                app.app_origens = ["http://100.113.168.31:8097", "https://servrod.taildd496b.ts.net"]
+                app.app_origens = ["http://100.64.0.2:8080", "https://servidor.tail1a2b3c.ts.net"]
                 app._apps_desenhar()
             shot("apps", "apps", apps)
             shot("config", "config")

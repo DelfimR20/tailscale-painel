@@ -39,7 +39,7 @@ As dependências (`python3-tk`, `python3-qrcode`, `python3-pil`, `python3-pil.im
 ## Instalação
 
 ```bash
-sudo apt install ./tailscale-painel_3.1.2_all.deb
+sudo apt install ./tailscale-painel_3.1.3_all.deb
 ```
 
 Quando a instalação do pacote termina, o Tailscale é instalado ou atualizado em segundo plano. O andamento fica registrado em:
@@ -155,6 +155,7 @@ O Tailscale continua instalado. Para removê-lo também: `sudo apt remove tailsc
 
 | Versão | Mudanças |
 |---|---|
+| 3.1.3 | Modo demonstração e prints com dados fictícios |
 | 3.1.2 | Login roda como root pelo auxiliar (operator não pode fazer login no Tailscale 1.106) |
 | 3.1.1 | Sair da conta funciona (via auxiliar se preciso) e confere o estado real |
 | 3.1.0 | Ações privilegiadas pelo auxiliar com polkit: sem terminal e sem senha para administradores |
