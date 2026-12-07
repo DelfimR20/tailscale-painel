@@ -1,0 +1,11 @@
+Package: tailscale-painel
+Version: 2.5.1
+Section: net
+Priority: optional
+Architecture: all
+Depends: python3, python3-tk, python3-qrcode, python3-pil, python3-pil.imagetk, policykit-1 | pkexec, curl, psmisc
+Recommends: tailscale
+Maintainer: Delfim Rodrigues <delfim@cronisa.com.br>
+Description: Painel grafico para o Tailscale
+ Instala o Tailscale e oferece um painel para login via QR code,
+ conectar/desconectar, listar dispositivos, exit node, SSH e DNS.

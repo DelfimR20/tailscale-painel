@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+  echo "Instalando/atualizando o Tailscale para a versao mais recente apos o dpkg terminar..."
+  # o apt fica travado durante o postinst; roda depois que liberar
+  ( while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || fuser /var/lib/dpkg/lock >/dev/null 2>&1; do sleep 2; done
+    /usr/share/tailscale-painel/instalar-tailscale.sh > /var/log/tailscale-painel-install.log 2>&1 ) &
+  echo "Log: /var/log/tailscale-painel-install.log"
+fi
+command -v update-desktop-database >/dev/null && update-desktop-database -q || true
+exit 0

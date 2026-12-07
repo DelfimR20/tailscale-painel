@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 /usr/share/tailscale-painel/painel.py "$@"
